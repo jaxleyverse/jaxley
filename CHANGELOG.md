@@ -2,6 +2,8 @@
 
 ### 🐛 Bug fixes
 
+- Exclude the cached DHS solve closure from `Module.__getstate__` so modules remain
+  picklable after calling `jx.integrate` (#801, @chenyangsu).
 - Ensure `make_trainable` -1 padding does not index the last compartment.
   Also, bump minimum Python to 3.11 and JAX to 0.7.0 (#821, @alexpejovic).
 - Speed up `make_trainable` for many parameter groups by eliminating static 
