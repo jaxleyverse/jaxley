@@ -177,16 +177,13 @@ def step_voltage_implicit_with_dhs_solve(
     backend of `Jaxley`.
 
     Args:
-        ordered_comp_edges: A list which edges between compartments, each being a
-            tuple (child_compartment, parent_compartment). The order of the list
-            indicates the solve order.
-        map_to_solve_order: An array of indices that permutes diagonal elements into
-            the order of the solve. E.g.: `voltages = voltages[mapping_array]`.
-        inv_map_to_solve_order: An array of indices that permutes diagonal elements back
-            into compartment order. E.g.: `voltages = voltages[inv_mapping_array]`.
-        map_to_solve_order_lower_and_upper: An array of indices that permutes
-            the concatenation of lowers and uppers into the order of the solve:
-            `lowers_and_uppers = lowers_and_uppers[map_to_solve_order_lower_and_upper]`.
+        solve_indexer: Precomputed indices for the DHS solve. This function reads
+            `node_order_grouped` (the compartment edges in solve order),
+            `map_to_solve_order` and `inv_map_to_solve_order` (permutations of the
+            diagonal into and back out of the solve order),
+            `map_to_solve_order_lower` and `map_to_solve_order_upper` (the same for
+            the lowers and uppers), and `all_children`, `all_parents` and
+            `parent_lookup` for the tree structure.
         optimize_for_gpu: If True, it does two things: (1) it unrolls the for-loop
             for the triangularization stage. (2) It uses recursive doubling (also
             unrolled) for the backsubstitution stage. Setting this to `True` will
