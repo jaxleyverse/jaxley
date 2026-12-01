@@ -17,8 +17,7 @@ def morph_attrs_from_xyzr(
     """Return radius, area, volume, and resistive loads of a comp given its SWC xyzr.
 
     Args:
-        radius_fns: Functions which, given compartment locations return the radius.
-        branch_indices: The indices of the branches for which to return the radiuses.
+        xyzr: The SWC coordinates and radii of the branch, shape (N, 4).
         min_radius: If passed, the radiuses are clipped to be at least as large.
         ncomp: The number of compartments that every branch is discretized into.
     """
@@ -90,11 +89,11 @@ def split_xyzr_into_equal_length_segments(
     another segment.```
 
     Args:
-        points: Array of 3D coordinates representing a path.
-        num_segments: Number of segments to split the path into.
+        xyzr: Array of 3D coordinates and radii representing a path.
+        ncomp: Number of segments to split the path into.
 
     Returns:
-        A list of `num_segments` arrays, each containing the 3D coordinates
+        A list of `ncomp` arrays, each containing the 3D coordinates
         of one segment. The segments have (approximately) equal Euclidean
         length, and split points are interpolated between original points.
     """
