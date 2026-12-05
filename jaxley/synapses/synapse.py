@@ -15,11 +15,11 @@ class Synapse:
     """
 
     _name = None
-    #: Default parameters declared by the synapse instance.
+    #: Dictionary mapping synapse parameter names to default values.
     #:
     #: :meta hide-value:
     synapse_params = None
-    #: Initial state values declared by the synapse instance.
+    #: Dictionary mapping synapse state names to initial values.
     #:
     #: :meta hide-value:
     synapse_states = None

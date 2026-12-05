@@ -19,11 +19,11 @@ class Channel:
     `uA/cm2`."""
 
     _name = None
-    #: Default parameters declared by the channel instance.
+    #: Dictionary mapping channel parameter names to default values.
     #:
     #: :meta hide-value:
     channel_params = None
-    #: Initial state values declared by the channel instance.
+    #: Dictionary mapping channel state names to initial values.
     #:
     #: :meta hide-value:
     channel_states = None
