@@ -15,7 +15,13 @@ class Synapse:
     """
 
     _name = None
+    #: Dictionary mapping synapse parameter names to default values.
+    #:
+    #: :meta hide-value:
     synapse_params = None
+    #: Dictionary mapping synapse state names to initial values.
+    #:
+    #: :meta hide-value:
     synapse_states = None
 
     def __init__(self, name: Optional[str] = None):
