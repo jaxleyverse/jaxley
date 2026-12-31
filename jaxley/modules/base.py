@@ -23,6 +23,7 @@ from matplotlib.axes import Axes
 from jaxley.channels import Channel
 from jaxley.pumps import Pump
 from jaxley.solver_voltage import (
+    _SOLVE_FN_KEY,
     step_voltage_explicit,
     step_voltage_exponential,
     step_voltage_implicit_with_dhs_solve,
@@ -228,6 +229,17 @@ class Module(ABC):
     def __dir__(self):
         base_dir = object.__dir__(self)
         return sorted(base_dir + self.synapse_names + list(self.group_nodes.keys()))
+
+    def __getstate__(self):
+        state = self.__dict__.copy()
+        solve_indexer = state.get("_dhs_solve_indexer")
+        if isinstance(solve_indexer, dict):
+            state["_dhs_solve_indexer"] = {
+                k: v
+                for k, v in solve_indexer.items()
+                if not (isinstance(k, tuple) and len(k) > 0 and k[0] == _SOLVE_FN_KEY)
+            }
+        return state
 
     def __getattr__(self, key):
         # Ensure that hidden methods such as `__deepcopy__` still work.

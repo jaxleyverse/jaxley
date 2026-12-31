@@ -4,6 +4,7 @@
 import os
 import pickle
 
+import numpy as np
 import pytest
 
 import jaxley as jx
@@ -38,3 +39,37 @@ def test_pickle(module):
     unpickled = pickle.loads(pickled)
 
     # assert module == unpickled # TODO: implement __eq__ for all classes
+
+
+@pytest.mark.parametrize("module_type", ["comp", "branch", "cell", "morph_cell", "net"])
+def test_pickle_after_integrate(module_type):
+    c = jx.Compartment()
+    b = jx.Branch(c, 4)
+    cl = jx.Cell([b] * 3, [-1, 0, 0])
+    if module_type == "comp":
+        module = c
+    elif module_type == "branch":
+        module = b
+    elif module_type == "cell":
+        module = cl
+    elif module_type == "morph_cell":
+        module = jx.read_swc(fname, ncomp=1, max_branch_len=2_000, assign_groups=True)
+    else:
+        module = jx.Network([cl] * 2)
+        module.cell(0).branch("all").insert(HH())
+        jx.connect(
+            module.cell(0).branch(0).comp(0),
+            module.cell(1).branch(0).comp(0),
+            IonotropicSynapse(),
+        )
+
+    module.select(0).record("v", verbose=False)
+    out_before = jx.integrate(module, t_max=0.1, delta_t=0.025)
+
+    unpickled = pickle.loads(pickle.dumps(module))
+    out_after = jx.integrate(unpickled, t_max=0.1, delta_t=0.025)
+    assert np.allclose(out_before, out_after)
+
+    view = module.select(0)
+    unpickled_view = pickle.loads(pickle.dumps(view))
+    assert unpickled_view is not None
