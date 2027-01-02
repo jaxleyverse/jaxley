@@ -10,6 +10,7 @@ import os
 
 import jax.numpy as jnp
 import numpy as np
+import pytest
 from jax import jit
 
 import jaxley as jx
@@ -181,3 +182,14 @@ def test_move_to_swc_cell(SimpleMorphCell):
     sub_net.move_to(x_coords, y_coords, z_coords)
     assert net.xyzr[n_branches_cell1][0, 0] == 3.0
     assert net.xyzr[n_branches_cell1 + n_branches_cell2][0, 1] == 7.0
+
+
+def test_move_to_raises_on_nan_coordinates(SimpleBranch):
+    # Coordinates are only known for the first of the two branches.
+    xyzr = [
+        np.array([[5.0, 10.0, 1.0, 10.0], [10.0, 15.0, 0.0, 10.0]]),
+        np.full((2, 4), np.nan),
+    ]
+    cell = jx.Cell(SimpleBranch(ncomp=4), parents=[-1, 0], xyzr=xyzr)
+    with pytest.raises(ValueError, match="NaN coordinate values detected"):
+        cell.move_to(20.0, 30.0, 5.0)
