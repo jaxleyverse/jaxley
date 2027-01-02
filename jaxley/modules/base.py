@@ -3539,10 +3539,10 @@ class Module(ABC):
 
         """
         # Test if any coordinate values are NaN which would greatly affect moving
-        if np.any(np.concatenate(self.xyzr, axis=0)[:, :3] == np.nan):
+        if np.any(np.isnan(np.concatenate(self.xyzr, axis=0)[:, :3])):
             raise ValueError(
                 "NaN coordinate values detected. Shift amounts cannot be computed. "
-                "Please run compute_xyzr() or assign initial coordinate values."
+                "Please run compute_xyz() or assign initial coordinate values."
             )
 
         # can only iterate over cells for networks
